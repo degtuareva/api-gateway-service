@@ -28,6 +28,7 @@ public class JwtTokenProvider {
     protected void init() {
         this.key = Keys.hmacShaKeyFor((secretKey.getBytes(StandardCharsets.UTF_8)));
     }
+
     public String generateToken(String username, List<String> roles) {
         Date now = new Date();
         long validityInMilliseconds = 3600000;
