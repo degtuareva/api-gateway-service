@@ -19,7 +19,14 @@ spring:
             predicates:
               - Path=/api/users/**
 
+security:
+  jwt:
+    token:
+      secret-key: "b621c29a-53c5-4175-94fe-7f62a518db29"
+
 eureka:
   client:
+    register-with-eureka: true
+    fetch-registry: true
     service-url:
       defaultZone: http://localhost:8761/eureka/
