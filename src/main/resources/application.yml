@@ -22,7 +22,11 @@ spring:
 security:
   jwt:
     token:
-      secret-key: "b621c29a-53c5-4175-94fe-7f62a518db29"
+      secret-key: x012345678
+
+feign:
+  auth-service:
+    url: http://localhost:9086
 
 eureka:
   client:
