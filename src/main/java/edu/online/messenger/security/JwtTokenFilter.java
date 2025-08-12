@@ -32,13 +32,7 @@ public class JwtTokenFilter extends OncePerRequestFilter {
         String token = resolveToken(request);
 
         if (token != null) {
-            boolean valid;
-            try {
-                valid = authClient.check("Bearer " + token);
-            } catch (Exception e) {
-                valid = false;
-            }
-
+            boolean valid = authClient.check("Bearer " + token);
             if (valid) {
                 UsernamePasswordAuthenticationToken auth =
                         new UsernamePasswordAuthenticationToken(token, null, Collections.emptyList());
