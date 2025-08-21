@@ -4,7 +4,7 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
 
-@FeignClient(name = "auth-service", url = "${feign.auth-service.url}")
+@FeignClient(name = "${feign.auth-service.name}", url = "${feign.auth-service.url}")
 public interface AuthClient {
 
     @PostMapping("/api/auth/check")
